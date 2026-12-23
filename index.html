@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maths · Index des applications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Thème sobre inspiré de KDE Breeze (clair) : mêmes variables et composants que les applications de l’unité 5 */
+:root{--bg:#eff0f1;--card:#fcfcfc;--line:#bdc3c7;--line2:#dfe2e4;--text:#232627;--muted:#555c60;--acc:#3daee9;--acc-d:#2980b9;--acc-bg:#e4f3fb;--r:4px}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans','Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55}
+.app.big{font-size:1.18rem}
+button,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:.35em 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.top-t{display:flex;align-items:center;gap:10px}
+.top-t svg{flex:none}
+.top h1{font-size:1.05em;font-weight:700}
+.top p{margin:0;font-size:.82em;color:var(--muted)}
+.top-c{display:flex;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;min-width:44px;min-height:40px;padding:0 12px;cursor:pointer;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--acc-d);color:#fff}
+.seg button:hover:not(.on){background:var(--acc-bg)}
+.body{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 58px)}
+.side{background:#f7f7f8;border-right:1px solid var(--line);padding:10px 8px}
+.side ul{list-style:none;margin:0;padding:0;position:sticky;top:70px}
+.side button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:var(--r);background:transparent;text-align:left;cursor:pointer}
+.side button:hover{background:var(--acc-bg);border-color:#b9e0f5}
+.side button.on{background:var(--acc);color:#fff;border-color:var(--acc-d)}
+.nk{flex:0 0 26px;height:26px;display:inline-grid;place-items:center;border-radius:50%;background:var(--line2);font-weight:700;font-size:.85em}
+.side button.on .nk{background:#fff;color:var(--acc-d)}
+.nt{flex:1;font-size:.93em;line-height:1.3}
+.np{font-size:.78em;color:var(--muted)}
+.side button.on .np{color:#fff}
+.mobnav{display:none}
+main{padding:22px clamp(12px,3vw,36px) 40px;max-width:1000px;outline:none}
+.kicker{text-transform:uppercase;letter-spacing:.06em;font-size:.78em;font-weight:700;color:#1f6e9e}
+.page-h{margin-bottom:12px}
+.page-h h2{font-size:1.5em;margin-top:2px}
+.intro{color:var(--muted);max-width:72ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px #0000000d}
+.card h3{font-size:1.1em}
+.card ol,.card ul{margin:.4em 0 0;padding-left:1.4em}.card li{margin:.3em 0}
+.app-row{display:flex;align-items:center;gap:16px}
+.app-row>div{flex:1}
+.tag{display:inline-block;font-size:.76em;font-weight:600;color:var(--muted);background:#eef1f3;border:1px solid var(--line2);border-radius:var(--r);padding:1px 8px;margin-bottom:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;font-weight:600;box-shadow:0 1px 1px #0000000f;text-decoration:none;color:var(--text);white-space:nowrap}
+.btn:hover{border-color:var(--acc);background:var(--acc-bg)}
+.btn.primary{background:var(--acc-d);border-color:#1f6e9e;color:#fff}
+.btn.primary:hover{background:#2471a3}
+@media(max-width:880px){.body{grid-template-columns:1fr;align-content:start}.side{display:none}.mobnav{display:block;padding:10px 12px 0}.mobnav select{width:100%;min-height:46px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}}
+@media(max-width:560px){.app-row{flex-direction:column;align-items:stretch;gap:10px}}
+</style>
+</head>
+<body><div class="app" id="app"></div>
+<script>
+const K={c:["Cours","Lesson"],t:["Entraînement","Practice"],f:["Fiche adaptée","Adapted worksheet"],e:["Évaluation","Test prep"],h:["Histoire","Story"]};
+// Pour ajouter une application : copier une ligne [fichier, type, titre FR, titre EN, description FR, description EN]
+const S=[
+["u5","Unit 5 · Systems of Equations","Systèmes d’équations","",[
+["Unite_5_systemes_equations.html","c","Systèmes d’équations","Systems of equations","Sens d’un système, résolution graphique, nombre de solutions, substitution.","Meaning of a system, solving by graphing, number of solutions, substitution."],
+["Unite_5_substitution_entrainement.html","t","Substitution","Substitution","S’entraîner par paliers : guidé, semi-guidé, automatique.","Practice in levels: guided, semi-guided, automatic."],
+["Unite_5_elimination_entrainement.html","t","Élimination","Elimination","Même méthode par paliers, avec les cas « aucune » et « une infinité » de solutions.","Same levels, including no solution and infinitely many solutions."],
+["Unite_5_elimination_fiche.html","f","Solving Systems by Elimination","Solving Systems by Elimination","La fiche du cours, à compléter à l’écran et à envoyer.","The class worksheet, to complete on screen and send."],
+["Unite_5_ecrire_systemes.html","t","Écrire un système à partir d’une situation","Writing a system from a situation","Traduire un énoncé en équations. Contient la fiche « Wacky Wizards ».","Turn a word problem into equations. Includes the Wacky Wizards worksheet."],
+["Unite_5_review_fiche.html","f","U5 End of Unit Review","U5 End of Unit Review","Les 18 problèmes de la fiche de révision, un par page.","The 18 review problems, one per page."],
+["Unite_5_revision_systemes.html","e","Révision complète des systèmes","Full review of systems","L’essentiel, les pièges, des exercices corrigés et un test blanc.","Key ideas, common traps, corrected exercises and a practice test."]]],
+["u4","Unit 4 · Linear Relationships","Relations linéaires","",[
+["Unite_4_relations_lineaires.html","c","Appliquer les relations linéaires","Applying linear relationships","Variation directe, parallèles et perpendiculaires, transformations.","Direct variation, parallel and perpendicular lines, transformations."],
+["Unite_4_morceaux_nuages.html","c","Fonctions par morceaux et nuages de points","Piecewise functions and scatter plots","Domaine et image, continuité, corrélation, coefficient r.","Domain and range, continuity, correlation, coefficient r."]]],
+["u3","Unit 3 · Linear Functions","Fonctions affines","",[
+["histoire_unite_3.html","h","Fermer l’angle","Fermer l’angle (story in French)","Une histoire de football et de MMA pour découvrir la pente.","A football and MMA story that introduces slope."],
+["Unite_3_fonctions_affines.html","c","Pente et équations de droites","Slope and equations of lines","Glossaire, cours, exercices par leçon et quiz.","Glossary, lessons, exercises and quiz."],
+["Unite_3_quiz.html","t","Entraînement aux questions du quiz","Quiz question practice","Huit familles de questions et un quiz blanc.","Eight question families and a practice quiz."],
+["Unite_3_evaluation.html","e","Préparer l’évaluation de l’unité 3","Preparing the Unit 3 test","Cartes mémo, exercices sur trois niveaux, évaluation blanche.","Flashcards, three-level exercises, practice test."],
+["Unite_3_Home_Quiz_2.html","f","U3 Home Quiz 2","U3 Home Quiz 2","Les deux fiches du devoir, une question à la fois.","Both homework sheets, one question at a time."]]],
+["pre","Prérequis","Nombres relatifs, carrés, Pythagore","Prerequisites",[
+["relatif_pythagore.html","c","Du relatif à Pythagore","From integers to Pythagoras","Nombres relatifs, carrés, racines, théorème de Pythagore.","Integers, squares, roots, Pythagorean theorem (in French)."],
+["Pythagore_v2.html","c","Carrés, racines, Pythagore","Squares, roots, Pythagoras","Cours, mémorisation des carrés parfaits, théorème et réciproque.","Lessons, perfect squares, theorem and converse (in French)."],
+["Pythagore_en_situation.html","t","Pythagore en situation","Pythagoras in context","Choisir le bon outil à partir de l’énoncé.","Choosing the right tool from the problem (in French)."],
+["fractions.html","c","Calculer avec les fractions","Calculating with fractions","Sept règles illustrées pas à pas.","Seven rules, step by step (in French)."],
+["fractions_exercices.html","t","Fractions et nombres relatifs","Fractions and integers","Vingt exercices sur quatre niveaux.","Twenty exercises on four levels (in French)."],
+["exercices_pourcentages_4e.html","t","Les pourcentages","Percentages","Cinq problèmes avec correction.","Five problems with solutions (in French)."]]]];
+
+const X={fr:{t:"Maths · Applications",u:"Index",home:"Accueil",prof:"Pour les enseignants",nav:"Menu",
+h:"Mes applications de maths",i:"Choisis ton unité, puis ouvre une application. Dans chaque unité, elles sont rangées dans l’ordre conseillé.",
+s:"Ta progression est enregistrée dans ton navigateur : travaille toujours sur le même appareil.",n:"applications",see:"Voir",open:"Ouvrir",ui:"Commence en haut de la liste.",
+q:"Ces outils suivent les mêmes règles de conception. Elles peuvent servir à créer d’autres supports accessibles.",r:"Règles de conception",
+l:["Les mots de la leçon avant la méthode, en français et en anglais.","Un exemple résolu, puis une aide qui diminue peu à peu.","Une seule étape ou une seule question à la fois.","Le même code couleur partout, doublé d’un numéro ou d’un type de trait.","Les équations et les explications placées à côté du graphique.","Aucun tracé à main levée : on place deux points, l’outil trace la droite.","Aucune image décorative.","Des séries mélangées pour apprendre à choisir la méthode."]},
+en:{t:"Math · Apps",u:"Index",home:"Home",prof:"For teachers",nav:"Menu",
+h:"My math apps",i:"Choose a unit, then open an app. Within each unit, apps are listed in the suggested order.",
+s:"Progress is saved in the browser, so always use the same device.",n:"apps",see:"View",open:"Open",ui:"Start at the top of the list.",
+q:"All these tools follow the same design rules, which can be reused to create other accessible materials.",r:"Design rules",
+l:["Lesson vocabulary before the method, in French and English.","A worked example, then support that fades step by step.","One step or one question at a time.","The same color code everywhere, doubled with a number or line style.","Equations and explanations placed next to the graph.","No freehand drawing: place two points and the tool draws the line.","No decorative images.","Mixed practice to learn how to choose a method."]}};
+const app=document.getElementById("app");
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem("index-"+k);localStorage.setItem("index-"+k,v)}catch(_){return null}};
+let g=mem("lang")==="en"?"en":"fr",big=mem("big")==="1";
+const view=()=>{const h=location.hash.slice(1);return h==="prof"||S.some(s=>s[0]===h)?h:"home"};
+function draw(focus){
+const e=g==="en",i=e?1:0,x=X[g],v=view();
+const pre=s=>s[0]==="pre",full=s=>pre(s)?(e?s[3]:s[1]):s[1],kick=s=>pre(s)?"":s[1].split(" · ")[0],name=s=>pre(s)?full(s):s[1].split(" · ")[1];
+const items=[["home","⌂",x.home,""],...S.map(s=>[s[0],pre(s)?"✓":s[0][1],name(s),s[4].length]),["prof","i",x.prof,""]];
+const head=(k,h,p)=>`<div class="page-h">${k?`<div class="kicker">${k}</div>`:""}<h2>${h}</h2><p class="intro">${p}</p></div>`;
+let c;
+if(v==="home")c=head("Algebra I",x.h,x.i)+S.map((s,n)=>`<section class="card app-row"><div>${kick(s)?`<div class="kicker">${kick(s)}</div>`:""}<h3>${name(s)}</h3><p>${e?"":s[2]+" · "}${s[4].length} ${x.n}</p></div><a class="btn${n?"":" primary"}" href="#${s[0]}" aria-label="${x.see} : ${full(s)}">${x.see}</a></section>`).join("")+`<p class="intro">${x.s}</p>`;
+else if(v==="prof")c=head("",x.prof,x.q)+`<section class="card"><h3>${x.r}</h3><ul>${x.l.map(t=>`<li>${t}</li>`).join("")}</ul></section>`;
+else{const s=S.find(s=>s[0]===v);c=head(kick(s),name(s),(e?"":s[2]+". ")+x.ui)+s[4].map(a=>`<section class="card app-row"><div><span class="tag">${K[a[1]][i]}</span><h3>${a[2+i]}</h3><p>${a[4+i]}</p></div><a class="btn" href="${a[0]}" aria-label="${x.open} : ${a[2+i]}">${x.open}</a></section>`).join("")}
+document.documentElement.lang=g;document.title=x.t;app.className="app"+(big?" big":"");
+const sb=(id,on,t,l)=>`<button id="${id}" class="${on?"on":""}" aria-pressed="${on}"${l?` aria-label="${l}"`:""}>${t}</button>`;
+app.innerHTML=`<header class="top"><div class="top-t"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#2980b9"/><path d="M7 7h6v6H7zM17 7h6v6h-6zM7 17h6v6H7zM17 17h6v6h-6z" fill="none" stroke="#fff" stroke-width="2"/></svg><div><h1>${x.t}</h1><p>${x.u}</p></div></div>
+<div class="top-c"><span class="seg" role="group" aria-label="${e?"Text size":"Taille du texte"}">${sb("s0",!big,"A",e?"Normal text":"Texte normal")}${sb("s1",big,"A+",e?"Larger text":"Texte agrandi")}</span><span class="seg" role="group" aria-label="Langue / Language">${sb("lf",!e,"FR")}${sb("le",e,"EN")}</span></div></header>
+<div class="mobnav"><select aria-label="${x.nav}">${items.map(t=>`<option value="${t[0]}"${t[0]===v?" selected":""}>${t[2]}</option>`).join("")}</select></div>
+<div class="body"><nav class="side" aria-label="${x.nav}"><ul>${items.map(t=>`<li><button data-v="${t[0]}" class="${t[0]===v?"on":""}"${t[0]===v?' aria-current="page"':""}><span class="nk" aria-hidden="true">${t[1]}</span><span class="nt">${t[2]}</span><span class="np">${t[3]}</span></button></li>`).join("")}</ul></nav><main tabindex="-1">${c}</main></div>`;
+app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>location.hash=b.dataset.v);
+app.querySelector("select").onchange=t=>location.hash=t.target.value;
+const on=(id,f)=>document.getElementById(id).onclick=()=>{f();draw();document.getElementById(id).focus()};
+on("lf",()=>mem("lang",g="fr"));on("le",()=>mem("lang",g="en"));on("s0",()=>{big=false;mem("big","0")});on("s1",()=>{big=true;mem("big","1")});
+if(focus){scrollTo(0,0);app.querySelector("main").focus({preventScroll:true})}}
+addEventListener("hashchange",()=>draw(true));draw();
+</script>
+</body></html>
