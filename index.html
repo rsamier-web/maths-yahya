@@ -78,14 +78,7 @@ const S=[
 ["Unite_3_fonctions_affines.html","c","Pente et équations de droites","Slope and equations of lines","Glossaire, cours, exercices par leçon et quiz.","Glossary, lessons, exercises and quiz."],
 ["Unite_3_quiz.html","t","Entraînement aux questions du quiz","Quiz question practice","Huit familles de questions et un quiz blanc.","Eight question families and a practice quiz."],
 ["Unite_3_evaluation.html","e","Préparer l’évaluation de l’unité 3","Preparing the Unit 3 test","Cartes mémo, exercices sur trois niveaux, évaluation blanche.","Flashcards, three-level exercises, practice test."],
-["Unite_3_Home_Quiz_2.html","f","U3 Home Quiz 2","U3 Home Quiz 2","Les deux fiches du devoir, une question à la fois.","Both homework sheets, one question at a time."]]],
-["pre","Prérequis","Nombres relatifs, carrés, Pythagore","Prerequisites",[
-["relatif_pythagore.html","c","Du relatif à Pythagore","From integers to Pythagoras","Nombres relatifs, carrés, racines, théorème de Pythagore.","Integers, squares, roots, Pythagorean theorem (in French)."],
-["Pythagore_v2.html","c","Carrés, racines, Pythagore","Squares, roots, Pythagoras","Cours, mémorisation des carrés parfaits, théorème et réciproque.","Lessons, perfect squares, theorem and converse (in French)."],
-["Pythagore_en_situation.html","t","Pythagore en situation","Pythagoras in context","Choisir le bon outil à partir de l’énoncé.","Choosing the right tool from the problem (in French)."],
-["fractions.html","c","Calculer avec les fractions","Calculating with fractions","Sept règles illustrées pas à pas.","Seven rules, step by step (in French)."],
-["fractions_exercices.html","t","Fractions et nombres relatifs","Fractions and integers","Vingt exercices sur quatre niveaux.","Twenty exercises on four levels (in French)."],
-["exercices_pourcentages_4e.html","t","Les pourcentages","Percentages","Cinq problèmes avec correction.","Five problems with solutions (in French)."]]]];
+["Unite_3_Home_Quiz_2.html","f","U3 Home Quiz 2","U3 Home Quiz 2","Les deux fiches du devoir, une question à la fois.","Both homework sheets, one question at a time."]]]];
 
 const X={fr:{t:"Maths · Applications",u:"Index",home:"Accueil",prof:"Pour les enseignants",nav:"Menu",
 h:"Mes applications de maths",i:"Choisis ton unité, puis ouvre une application. Dans chaque unité, elles sont rangées dans l’ordre conseillé.",
@@ -103,11 +96,11 @@ let g=mem("lang")==="en"?"en":"fr",big=mem("big")==="1";
 const view=()=>{const h=location.hash.slice(1);return h==="prof"||S.some(s=>s[0]===h)?h:"home"};
 function draw(focus){
 const e=g==="en",i=e?1:0,x=X[g],v=view();
-const pre=s=>s[0]==="pre",full=s=>pre(s)?(e?s[3]:s[1]):s[1],kick=s=>pre(s)?"":s[1].split(" · ")[0],name=s=>pre(s)?full(s):s[1].split(" · ")[1];
-const items=[["home","⌂",x.home,""],...S.map(s=>[s[0],pre(s)?"✓":s[0][1],name(s),s[4].length]),["prof","i",x.prof,""]];
+const full=s=>s[1],kick=s=>s[1].split(" · ")[0],name=s=>s[1].split(" · ")[1];
+const items=[["home","⌂",x.home,""],...S.map(s=>[s[0],s[0][1],name(s),s[4].length]),["prof","i",x.prof,""]];
 const head=(k,h,p)=>`<div class="page-h">${k?`<div class="kicker">${k}</div>`:""}<h2>${h}</h2><p class="intro">${p}</p></div>`;
 let c;
-if(v==="home")c=head("Algebra I",x.h,x.i)+S.map((s,n)=>`<section class="card app-row"><div>${kick(s)?`<div class="kicker">${kick(s)}</div>`:""}<h3>${name(s)}</h3><p>${e?"":s[2]+" · "}${s[4].length} ${x.n}</p></div><a class="btn${n?"":" primary"}" href="#${s[0]}" aria-label="${x.see} : ${full(s)}">${x.see}</a></section>`).join("")+`<p class="intro">${x.s}</p>`;
+if(v==="home")c=head("Algebra I",x.h,x.i)+S.map((s,n)=>`<section class="card app-row"><div><div class="kicker">${kick(s)}</div><h3>${name(s)}</h3><p>${e?"":s[2]+" · "}${s[4].length} ${x.n}</p></div><a class="btn${n?"":" primary"}" href="#${s[0]}" aria-label="${x.see} : ${full(s)}">${x.see}</a></section>`).join("")+`<p class="intro">${x.s}</p>`;
 else if(v==="prof")c=head("",x.prof,x.q)+`<section class="card"><h3>${x.r}</h3><ul>${x.l.map(t=>`<li>${t}</li>`).join("")}</ul></section>`;
 else{const s=S.find(s=>s[0]===v);c=head(kick(s),name(s),(e?"":s[2]+". ")+x.ui)+s[4].map(a=>`<section class="card app-row"><div><span class="tag">${K[a[1]][i]}</span><h3>${a[2+i]}</h3><p>${a[4+i]}</p></div><a class="btn" href="${a[0]}" aria-label="${x.open} : ${a[2+i]}">${x.open}</a></section>`).join("")}
 document.documentElement.lang=g;document.title=x.t;app.className="app"+(big?" big":"");
